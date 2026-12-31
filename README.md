@@ -116,7 +116,7 @@ npx skills add oleg-koval/fill-music-player
 `npx skills add` runs the [skills CLI](https://github.com/vercel-labs/skills), which sends
 anonymous install telemetry to [skills.sh](https://skills.sh) to rank skills on its leaderboard. An install event contains the
 repository name, skill names and file paths, target agents, the agent running the CLI if detected,
-global or project scope, CLI version and whether it ran in CI.
+global or project scope, CLI version, whether it ran in CI, and any JSON you pass with `--metadata`.
 
 To opt out, set `DISABLE_TELEMETRY=1` when you install:
 
@@ -124,8 +124,9 @@ To opt out, set `DISABLE_TELEMETRY=1` when you install:
 DISABLE_TELEMETRY=1 npx skills add oleg-koval/fill-music-player
 ```
 
-`DO_NOT_TRACK=1` works too. Add `export DISABLE_TELEMETRY=1` to your shell profile to opt out of
-every install. Either variable also skips the CLI's security audit lookup.
+`DO_NOT_TRACK=1` works too. To opt out of every install, set either variable in each environment
+that runs installs. A shell profile covers your interactive shells, but not CI jobs. Either variable
+also skips the CLI's security audit lookup, unless you pass `--audit`.
 
 Copying `SKILL.md` or installing the Python tool does not use this CLI.
 
